@@ -9,7 +9,7 @@
 </style></head><body><main>
 <a href="index.html">← My First Volo</a>
 <h1>Privacy and security progress</h1>
-<p><strong>Updated November 9, 2026</strong></p>
+<p><strong>Updated November 27, 2026</strong></p>
 <p>This status notice covers My First Volo, Story Builder, Primo Volo and First Volo Morpho (Morphology). It summarizes recorded implementation and testing. It is separate from the final Privacy Policy, which remains under review.</p>
 <section class="status">
 <h2>What’s available now</h2>
@@ -33,7 +33,7 @@
 <p>Educator-issued codes establish access permissions, not consent. School use also requires the appropriate authorization and data arrangements. An educator account or a no-cost pilot does not by itself establish those arrangements. BPS approval and an executed district data agreement have not been established.</p>
 <h2 id="security">3. Security, retention and deletion</h2>
 <h3 id="morphology-privacy-tests">Morphology authorization, withdrawal and deletion testing</h3>
-<p><strong>November 27 staging checks.</strong> In separate database tests with a fictional Morphology learner, removing class membership and withdrawing permission each blocked new student requests for the assigned plan and saved practice progress. The educator could no longer retrieve those records through the paths tested on staging. In a separate simulation of an already-open learner tab, the lesson and its Start button stayed visible until the tab returned to the foreground and rechecked access. A live signed-in open-tab check and equivalent production behavior remain unverified.</p>
+<p><strong>November 27 Morphology update.</strong> First Volo deployed new access checks for Morphology. Open student tabs recheck access every 15 seconds while visible and check again before opening practice. In signed-in staging tests with fictional learners, removing class membership or withdrawing permission locked the open tab without a reload and blocked fresh reads of practice plans and saved progress through the student and educator routes tested. First Volo verified the deployed rules and site files in production. Student sign-in for real learners remains disabled.</p>
 <p>On November 10, a fictional learner signed in and saved practice after test school authorization. The learner’s open browser could no longer save progress after withdrawal. The learner’s codes were denied after deletion.</p>
 <p>In the final fictional staging test, the teacher left a completed session open. After deletion, the next automatic check cleared the learner and the session from the teacher’s view without a reload. A separate manual database rehearsal retrieved one fictional learner’s saved practice and verified that a label correction appeared in the educator records function. Secure district delivery and handling of retained copies remain under review. The teacher-view fix was tested in staging.</p>
 <h3 id="morphology-transfer">Morphology progress when a learner changes educators</h3>
@@ -51,6 +51,7 @@
 <p>Encrypted deletion history covers learner and product deletions. Current off-device backup and history verification, recovery using a spare key, and recovery of other service settings remain open. Database backups exclude uploaded files.</p>
 <h3>Educator record downloads</h3>
 <p>The <a href="educator-record-download.html">educator record download</a> is for educators whose authority over the records has been verified. It downloads records owned by the signed-in account for one product at a time. The available products are Primo Volo, Story Builder and First Volo Morphology. Downloaded files are unencrypted and can include records for multiple learners. Store and share them securely.</p>
+<p>Morphology downloads include only records within the educator’s current access. If some records are omitted, the download page shows a notice without naming those learners. Unlinked records are excluded. A separate privacy request is available when records need operator review.</p>
 <h3>Parent record requests</h3>
 <p>Published operator tools prepare encrypted, scoped records and record delivery evidence. The operator still needs to verify the requestor's authority, deliver the file and its code separately, and complete the practical response process. Full fulfillment, correction and handling of remaining copies are not yet verified end to end.</p>
 <h3>Security program and providers</h3>
@@ -72,5 +73,5 @@
 <h2 id="requests">6. Questions and requests</h2>
 <p>For privacy questions or requests to review, correct or delete records, or withdraw permission, contact <a href="mailto:privacy@firstvololearning.com">privacy@firstvololearning.com</a>. For a suspected security issue, contact <a href="mailto:security@firstvololearning.com">security@firstvololearning.com</a>. Alexis Sacco monitors both addresses.</p>
 <p>Please do not email passwords, sign-in codes or unnecessary student work. We will arrange appropriate verification and delivery before releasing records or carrying out sensitive requests.</p>
-<p><small>First Volo Learning · Status updated November 9, 2026</small></p>
+<p><small>First Volo Learning · Status updated November 27, 2026</small></p>
 </main></body></html>
