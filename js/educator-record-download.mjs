@@ -5,7 +5,7 @@ export async function prepareDownload(client,product,isCurrent=()=>true){
  if(!isCurrent())throw Error('Your sign-in changed. Sign in again before downloading.');
  if(error)throw Error('Download unavailable. Sign in again, or contact privacy support if record authority needs review.');
  if(data?.version!==1||data.product!==product||!Array.isArray(data.profiles)||!Array.isArray(data.learningRecords))throw Error('The record export could not be verified.');
- return {filename:`first-volo-${product}-records.json`,text:JSON.stringify(data,null,2)};
+ return {filename:`first-volo-${product}-records.json`,text:JSON.stringify(data,null,2),recordsOmitted:data.recordsOmitted===true};
 }
 export function startDownloadUI(document,client,save){
  const form=document.getElementById('download'),status=document.getElementById('status'),button=document.getElementById('save');let epoch=0,busy=false;
@@ -15,6 +15,6 @@ export function startDownloadUI(document,client,save){
  form.onsubmit=async event=>{event.preventDefault();if(busy)return;busy=true;button.disabled=true;const current=epoch;try{
   if(!client)throw Error('Sign in through My First Volo before downloading.');
   const result=await prepareDownload(client,form.elements.product.value,()=>current===epoch);
-  save(result);status.textContent='Download prepared. Keep this file private and remove unnecessary copies when finished. Nothing was sent to a parent.';
+  save(result);status.textContent=(result.recordsOmitted?'Some records were omitted because they’re outside your current access. ':'')+'Download prepared. Keep this file private and remove unnecessary copies when finished. Nothing was sent to a parent.';
  }catch(e){status.textContent=e.message;}finally{busy=false;button.disabled=false;}};
 }
