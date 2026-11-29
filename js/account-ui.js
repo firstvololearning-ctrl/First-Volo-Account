@@ -146,6 +146,7 @@
     const morphologyKey = "first-volo-morphology";
     const hasMorphologyEntitlement = snapshot.entitlements.some(item => item.product_key === morphologyKey);
     const morphologyClassIds = new Set(snapshot.classProductAccess.filter(item => item.product_key === morphologyKey).map(item => item.class_id));
+    const morphologyUrl = window.FirstVoloAccountReturnTargets.destinationFor("morphology");
     const morphologyProgressUrl = window.FirstVoloAccountReturnTargets.detailedProgressFor("morphology");
     const primoKey = "primo-volo";
     const hasPrimoEntitlement = snapshot.entitlements.some(item => item.product_key === primoKey);
@@ -159,6 +160,9 @@
           : "",
         hasStoryBuilderEntitlement && storyBuilderClassIds.has(student.class_id) && storyBuilderProgressUrl
           ? `<a class="student-progress-action" href="${escape(`${storyBuilderProgressUrl}?studentId=${encodeURIComponent(student.id)}`)}">View Story Builder Progress →</a>`
+          : "",
+        hasMorphologyEntitlement && morphologyClassIds.has(student.class_id) && morphologyUrl
+          ? `<a class="student-progress-action student-work-action" href="${escape(`${morphologyUrl}?studentId=${encodeURIComponent(student.id)}`)}">Open Morphology</a>`
           : "",
         hasMorphologyEntitlement && morphologyClassIds.has(student.class_id) && morphologyProgressUrl
           ? `<a class="student-progress-action" href="${escape(`${morphologyProgressUrl}?studentId=${encodeURIComponent(student.id)}`)}">View Morphology Progress →</a>`
